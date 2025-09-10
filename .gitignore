@@ -1,0 +1,47 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django stuff
+*.log
+*.pot
+*.pyc
+*.pyo
+*.mo
+
+
+
+# Environments
+.env
+*.env
+venv/
+ENV/
+env/
+.venv/
+
+# IDE / Editor files
+.vscode/
+.idea/
+*.swp
+*~
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+
+
+# Coverage & testing
+.coverage
+htmlcov/
+.tox/
+pytest_cache/
+.pytest_cache/
+.cache/
+nosetests.xml
+coverage.xml
+
+# Other
+*.bak
+*.tmp
