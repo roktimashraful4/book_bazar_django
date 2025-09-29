@@ -40,6 +40,10 @@
       .navbar {
         z-index: 1030;
       }
+
+      {% block style %}
+      
+      {% endblock style %}
     </style>
   </head>
   <body>
@@ -66,7 +70,7 @@
     <!-- Sidebar -->
     <div class="sidebar">
       <a href="#">📊 Dashboard</a>
-      <a href="#">👤 Users</a>
+      <a href="/dashboard/categories"> Category List </a>
       <a href="#">📁 Projects</a>
       <a href="#">⚙️ Settings</a>
       <a href="#">📧 Messages</a>
@@ -74,10 +78,19 @@
 
     <!-- Main Content -->
     <div class="content">
+      <div class="container py-5">
+        {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
       {% block content %}
-      <h1 class="fw-bold">Dashboard Home</h1>
-      <p class="text-muted">Welcome to your dashboard! Choose an option from the sidebar to get started.</p>
+      
       {% endblock content %}
+      </div>
     </div>
 
     <!-- Bootstrap Bundle with Popper -->
