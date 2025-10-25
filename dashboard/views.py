@@ -64,6 +64,27 @@ def categories(request):
         'categories': categories
     })
 
+
+# edit categories by id
+@login_required(login_url='login')
+def editCategory(request):
+    if request.method == 'POST':
+        category_id = request.POST.get('category_id')
+        name = request.POST.get('name')
+        image = request.FILES.get('image')
+        description = request.POST.get('description')
+        slug = request.POST.get('slug')
+
+        category = Category.objects.get(id=category_id)
+        category.name = name
+        if image:
+            category.image = image
+        category.description = description
+        category.slug = slug
+        category.save()
+        messages.success(request, "Category updated successfully!")
+    return redirect('/dashboard/categories')
+
 # delete categories by id 
 @login_required(login_url='login')
 def deleteCategory(request, id):
